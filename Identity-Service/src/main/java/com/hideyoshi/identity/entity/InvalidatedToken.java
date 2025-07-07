@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
+import java.time.Instant;
 import java.util.Date;
 
 @Getter
@@ -24,4 +25,8 @@ public class InvalidatedToken {
     String id;
 
     Date expiryTime;
+
+    String type;
+
+    Instant createdAt = Instant.now();
 }

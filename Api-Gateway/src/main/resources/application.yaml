@@ -1,0 +1,48 @@
+server:
+  port: 8888
+
+app:
+  api-prefix: /api
+  api-version:
+    identity: /v1
+    profile: /v2
+    notification: /v3
+    post: /v4
+    file: /v5
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: identity_service
+          uri: http://localhost:8081
+          predicates:
+          - Path=${app.api-prefix}${app.api-version.identity}/identity/**
+          filters:
+          - StripPrefix=2
+        - id: profile_service
+          uri: http://localhost:8082
+          predicates:
+          - Path=${app.api-prefix}${app.api-version.profile}/profile/users/**
+          filters:
+          - StripPrefix=2
+        - id: notification_service
+          uri: http://localhost:8083
+          predicates:
+            - Path=${app.api-prefix}${app.api-version.notification}/notification/**
+          filters:
+            - StripPrefix=2
+        - id: post_service
+          uri: http://localhost:8084
+          predicates:
+            - Path=${app.api-prefix}${app.api-version.post}/post/**
+          filters:
+            - StripPrefix=2
+        - id: file_service
+          uri: http://localhost:8085
+          predicates:
+            - Path=${app.api-prefix}${app.api-version.file}/file/**
+          filters:
+            - StripPrefix=2
