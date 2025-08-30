@@ -1,7 +1,7 @@
 package com.hideyoshi.identity.configuration;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.hideyoshi.identity.dto.response.ApiResponse;
+import com.hideyoshi.identity.dto.response.auth.ApiResponse;
 import com.hideyoshi.identity.exception.ErrorCode;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

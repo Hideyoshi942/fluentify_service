@@ -1,10 +1,12 @@
 package com.hideyoshi.identity.configuration;
 
 import com.hideyoshi.identity.constant.PredefinedRole;
-import com.hideyoshi.identity.entity.Role;
-import com.hideyoshi.identity.entity.User;
-import com.hideyoshi.identity.repository.RoleRepository;
-import com.hideyoshi.identity.repository.UserRepository;
+import com.hideyoshi.identity.entity.auth.Role;
+import com.hideyoshi.identity.entity.auth.User;
+import com.hideyoshi.identity.entity.user.UserProfile;
+import com.hideyoshi.identity.repository.auth.RoleRepository;
+import com.hideyoshi.identity.repository.auth.UserRepository;
+import com.hideyoshi.identity.repository.user.UserProfileRepository;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -27,16 +29,16 @@ public class ApplicationInitConfig {
     PasswordEncoder passwordEncoder;
 
     @NonFinal
-    static final String ADMIN_USERNAME = "admin";
+    static final String ADMIN_USERNAME = "admin@admin.com";
 
     @NonFinal
-    static final String ADMIN_PASSWORD = "admin";
+    static final String ADMIN_PASSWORD = "admin1234";
 
     @NonFinal
-    static final String USER_USERNAME = "user";
+    static final String USER_USERNAME = "user@user.com";
 
     @NonFinal
-    static final String USER_PASSWORD = "user";
+    static final String USER_PASSWORD = "user1234";
 
     @Bean
     @ConditionalOnProperty(
@@ -44,7 +46,7 @@ public class ApplicationInitConfig {
             value = "datasource.driverClassName",
             havingValue = "com.mysql.cj.jdbc.Driver"
     )
-    ApplicationRunner applicationRunner(UserRepository userRepository, RoleRepository roleRepository) {
+    ApplicationRunner applicationRunner(UserRepository userRepository, RoleRepository roleRepository, UserProfileRepository userProfileRepository) {
         log.info("Initializing application......");
         return args -> {
             if (userRepository.findByUsername(ADMIN_USERNAME).isEmpty()) {
@@ -64,7 +66,14 @@ public class ApplicationInitConfig {
                         .roles(roles)
                         .build();
 
+                UserProfile userProfile = UserProfile.builder()
+                        .email(ADMIN_USERNAME)
+                        .username(ADMIN_USERNAME)
+                        .userId(user)
+                        .build();
+
                 userRepository.save(user);
+                userProfileRepository.save(userProfile);
                 log.warn("admin user has been created with default password: admin, please change it");
             }
 
@@ -85,7 +94,14 @@ public class ApplicationInitConfig {
                         .roles(roles)
                         .build();
 
+                UserProfile userProfile = UserProfile.builder()
+                        .email(USER_USERNAME)
+                        .username(USER_USERNAME)
+                        .userId(user)
+                        .build();
+
                 userRepository.save(user);
+                userProfileRepository.save(userProfile);
                 log.warn("user has been created with default password: user, please change it");
             }
         };

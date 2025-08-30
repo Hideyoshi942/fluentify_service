@@ -22,7 +22,11 @@ public enum ErrorCode {
     REFRESH_TOKEN_EXPIRED(1012, "Refresh token expired", HttpStatus.UNAUTHORIZED),
     COUNTRY_IS_REQUIRED(1013, "Country is required", HttpStatus.BAD_REQUEST),
     TOKEN_IS_REVOKED(1014, "Token is required", HttpStatus.BAD_REQUEST),
-    ;
+    FILE_NOT_FOUND(1015, "File not found", HttpStatus.NOT_FOUND),
+    PASSWORD_EXISTED(1016, "Password existed", HttpStatus.BAD_REQUEST),
+    OTP_INVALID(1017, "OPT invalid", HttpStatus.BAD_REQUEST),
+    INVALID_BIRTHDAY(1018, "Invalid birthday", HttpStatus.BAD_REQUEST),
+    WRONG_PASSWORD(1019, "Wrong password", HttpStatus.BAD_REQUEST),;
 
     ErrorCode(int code, String message, HttpStatusCode statusCode) {
         this.code = code;

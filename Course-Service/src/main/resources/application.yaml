@@ -1,0 +1,31 @@
+server:
+  port: 8083
+  servlet:
+    context-path: /course
+spring:
+  application:
+    name: course-service
+  datasource:
+    url: "jdbc:mysql://localhost:3306/influential_identity"
+    driverClassName: "com.mysql.cj.jdbc.Driver"
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+  ai:
+    openai:
+      api-key: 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
+app:
+  file:
+    storage-dir-image: D:\PNK Learning\Final Graduation\SourceCode\BE\Course-Service\src\main\resources\static\images
+    storage-dir-video: D:\PNK Learning\Final Graduation\SourceCode\BE\Course-Service\src\main\resources\static\videos
+    storage-dir-audio: D:\PNK Learning\Final Graduation\SourceCode\BE\Course-Service\src\main\resources\static\audios
+    download-prefix: http://localhost:8888/api/v3/course/media/download/
+  services:
+    identity: http://localhost:8081/identity

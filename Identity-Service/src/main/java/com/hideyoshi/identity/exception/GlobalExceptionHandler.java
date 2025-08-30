@@ -1,6 +1,6 @@
 package com.hideyoshi.identity.exception;
 
-import com.hideyoshi.identity.dto.response.ApiResponse;
+import com.hideyoshi.identity.dto.response.auth.ApiResponse;
 import jakarta.validation.ConstraintViolation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;

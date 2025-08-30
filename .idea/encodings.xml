@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/AI-Assistant-Service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/AI-Interaction-Service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Api-Gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Chat-Service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Conversation-Service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Course-Service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Feedback-Service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/File-Service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Identity-Service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Notification-Service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Profile-Service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Speech-Evaluation-Service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Speech-Voice-Service/src/main/java" charset="UTF-8" />
+  </component>
+</project>
