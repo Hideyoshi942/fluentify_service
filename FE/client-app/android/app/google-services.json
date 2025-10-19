@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "888191768830",
+    "project_id": "hideyoshioauth2",
+    "storage_bucket": "hideyoshioauth2.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:888191768830:android:th0ds8fjdrb45ikc0pqrslbv51q3s3pt",
+        "android_client_info": {
+          "package_name": "com.hideyoshi.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "888191768830-th0ds8fjdrb45ikc0pqrslbv51q3s3pt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hideyoshi.app",
+            "certificate_hash": "0e151caaf24ab9e1a00fd1011ffa08befa84d923"
+          }
+        },
+        {
+          "client_id": "888191768830-7b1kv9socjcape84oimromm84r8665rl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDummyKeyForAndroid"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "888191768830-7b1kv9socjcape84oimromm84r8665rl.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

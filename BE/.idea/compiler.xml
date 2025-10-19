@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="api-gateway" />
+      </profile>
+      <profile name="Gradle Imported" enabled="true">
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.38/57f8f5e02e92a30fd21b80cbd426a4172b5f8e29/lombok-1.18.38.jar" />
+        </processorPath>
+        <module name="Progress-Tracking-Service.main" />
+      </profile>
+      <profile name="Annotation profile for Speech-Voice-Service" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <option name="mapstruct.defaultComponentModel" value="spring" />
+        <option name="mapstruct.suppressGeneratorTimestamp" value="true" />
+        <option name="mapstruct.verbose" value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.30/lombok-1.18.30.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok-mapstruct-binding/0.2.0/lombok-mapstruct-binding-0.2.0.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/mapstruct/mapstruct-processor/1.5.5.Final/mapstruct-processor-1.5.5.Final.jar" />
+        </processorPath>
+        <module name="Speech-Voice-Service" />
+        <module name="Notification-Service" />
+        <module name="Course-Service" />
+        <module name="Identity-Service" />
+        <module name="AI-Assistant-Service" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="AI-Interaction-Service" target="21" />
+      <module name="Chat-Service" target="21" />
+      <module name="Conversation-Service" target="21" />
+      <module name="Feedback-Service" target="21" />
+      <module name="File-Service" target="21" />
+      <module name="Learn-Service" target="21" />
+      <module name="Learn-Service (1)" target="21" />
+      <module name="Profile-Service" target="21" />
+      <module name="Progress-Tracking-Service" target="21" />
+      <module name="Speech-Evaluation-Service" target="21" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="AI-Assistant-Service" options="-parameters -Amapstruct.suppressGeneratorTimestamp=true -Amapstruct.defaultComponentModel=spring -Amapstruct.verbose=true" />
+      <module name="AI-Interaction-Service" options="-parameters" />
+      <module name="Chat-Service" options="-parameters" />
+      <module name="Conversation-Service" options="-parameters" />
+      <module name="Course-Service" options="-parameters -Amapstruct.suppressGeneratorTimestamp=true -Amapstruct.defaultComponentModel=spring -Amapstruct.verbose=true" />
+      <module name="Feedback-Service" options="-parameters" />
+      <module name="File-Service" options="-parameters -Amapstruct.suppressGeneratorTimestamp=true -Amapstruct.defaultComponentModel=spring -Amapstruct.verbose=true" />
+      <module name="Identity-Service" options="-parameters -Amapstruct.suppressGeneratorTimestamp=true -Amapstruct.defaultComponentModel=spring -Amapstruct.verbose=true" />
+      <module name="Learn-Service" options="-parameters" />
+      <module name="Learn-Service (1)" options="-parameters" />
+      <module name="Notification-Service" options="-parameters -Amapstruct.suppressGeneratorTimestamp=true -Amapstruct.defaultComponentModel=spring -Amapstruct.verbose=true" />
+      <module name="Profile-Service" options="-parameters -Amapstruct.suppressGeneratorTimestamp=true -Amapstruct.defaultComponentModel=spring -Amapstruct.verbose=true" />
+      <module name="Progress-Tracking-Service" options="-parameters" />
+      <module name="Progress-Tracking-Service.main" options="-parameters" />
+      <module name="Progress-Tracking-Service.test" options="-parameters" />
+      <module name="Speech-Evaluation-Service" options="-parameters -Amapstruct.defaultComponentModel=spring" />
+      <module name="Speech-Voice-Service" options="-parameters -Amapstruct.suppressGeneratorTimestamp=true -Amapstruct.defaultComponentModel=spring -Amapstruct.verbose=true" />
+      <module name="api-gateway" options="-parameters" />
+    </option>
+  </component>
+</project>

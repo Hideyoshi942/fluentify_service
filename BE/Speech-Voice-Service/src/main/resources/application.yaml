@@ -1,0 +1,71 @@
+server:
+  port: 8085
+  servlet:
+    context-path: /speech-voice
+spring:
+  application:
+    name: speech-voice-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/influential_identity
+    driverClassName: com.mysql.cj.jdbc.Driver
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 200MB
+  webflux:
+    base-path: /
+  ai:
+    openai:
+      api-key: ${OPENAI-API-KEY}
+      # Chat (LLM)
+      chat:
+        options:
+          # Chọn model hiện hành của OpenAI (ví dụ):
+          # gpt-4.1, gpt-4.1-mini, gpt-4o, gpt-4o-mini, o4-mini ...
+          model: gpt-4o-mini
+          temperature: 0.2
+          max-tokens: 2048
+
+        # Speech-to-Text (Transcription)
+      audio:
+        transcription:
+          options:
+            # Model STT của OpenAI (whisper-1)
+            model: whisper-1
+            # 'json' hoặc 'verbose_json', 'text', ...
+            response-format: json
+            temperature: 0.0
+
+        # Text-to-Speech (TTS)
+        speech:
+          options:
+            # Model TTS của OpenAI (tts-1 hoặc tts-1-hd)
+            model: tts-1
+            # voice: alloy|verse|aria|coral... (tùy chọn)
+            voice: alloy
+            # mp3|wav|flac|pcm|aac
+            response-format: mp3
+
+    # Chat memory JDBC (n?u c?n)
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
+app:
+  file:
+    storage-dir-image: D:\PNK Learning\Final Graduation\SourceCode\BE\Speech-Voice-Service\src\main\resources\static\uploads\images
+    storage-dir-audio: D:\PNK Learning\Final Graduation\SourceCode\BE\Speech-Voice-Service\src\main\resources\static\uploads\audios
+    download-prefix: http://localhost:8888/api/v5/speech-voice/media/download/
+  services:
+    identity: http://localhost:8081/identity
+
+management:
+  endpoints.web.exposure.include: health
+  endpoint.health.probes.enabled: true
